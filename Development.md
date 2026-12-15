@@ -11,6 +11,67 @@ This is a working document with the list of features to be developed.
   goal: stakeholders need a way of testing new containers with their well-known data
 - add any external integrations, integration tests
 
+## Workflows
+
+### Change a package directly
+- proposed commands
+  - [ ] `flow clone <project>/<package>` - clone the git repo, switch to the right branch
+  - [ ] edit sources
+  - [ ] `git commit`
+  - [ ] `git push`
+- osc compatibility
+  - [ ] `osc checkout`
+  - [ ] `osc commit`
+- additional use cases
+  - [ ] clone from the devel project vs directly
+
+### Branch a package
+- proposed command(s)
+  - [ ] `flow branch <project>/<package>` - branch the repo
+- osc compatibility
+  - [ ] have an alternative to `osc co`
+  - [ ] have an alternative to `osc bco`
+- additional use cases
+  - [ ] error out if the target exists
+  - [ ] overwrite the target if `--force` was specified
+  - [ ] branch into selected org
+  - [ ] branch into selected project in the org
+  - [ ] branch into selected package in the org+repo
+  - [ ] distinguish between a branch that should be used only for submitting a PR (use a workspace?) vs a project that will stay there for a long time
+
+### Track branches
+- problem statement
+  - `git branch` creates a branch that is not known to the service and doesn't map to any project or package
+- proposal
+  - any time we create a branch, we need to find the branch point and store project/package information somewhere under .git
+  - any time we push such branch, we need to push the project/package information to the server
+  - any time we clone the repo or project/package mapping is missing, get it from server
+
+### Create a pull request
+- osc compatibility
+  - [ ] have an alternative to `osc sr` and `osc mr`
+- proposed command(s)
+  - [ ] `flow pr create`
+- additional use cases
+  - [ ] create a PR to the parent project or package without providing target project/package
+  - [ ] create a PR to target project/package from the current checkout
+  - [ ] create a PR remotely from a source project/package to default target project/package
+  - [ ] create a PR remotely from a source project/package to the specified target project/package
+
+### Review a pull request
+- osc compatibility
+  - [ ] have an alternative to `osc review show [--interactive]`
+- proposed command(s)
+  - [ ] `flow pr review get`
+  - [ ] `flow pr review interactive`
+- additional use cases
+  - [ ] display details about the review
+  - [ ] if `--reviewer` is not specified, assume the `role:maintainer` - user must be part of it, otherwise error out
+  - [ ] we're reviewing a revision of a pull request
+  - [ ] when reviewing, the review gets temporarily assigned (locked) to the actor
+
+---
+
 ## Runtime & data foundation
 
 - [.] Container runtime & deployment
