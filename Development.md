@@ -13,24 +13,29 @@ This is a working document with the list of features to be developed.
 
 ## Workflows
 
+### Highlights from stakeholder requirements
+- single interface for everything (unified API, CLI and WebUI), no lookups in external systems (buildresults etc.)
+- osc-like user experience, one command -> one action (avoid chaining sequence of commands to do something unless it really makes sense)
+- modern WebUI, ideally similar to GitHub (familiar look&feel, similar user experience; don't reinvent a wheel unless justified)
+
 ### Change a package directly
+- osc compatibility
+  - [ ] `osc checkout`
+  - [ ] `osc commit`
 - proposed commands
   - [ ] `flow clone <project>/<package>` - clone the git repo, switch to the right branch
   - [ ] edit sources
   - [ ] `git commit`
   - [ ] `git push`
-- osc compatibility
-  - [ ] `osc checkout`
-  - [ ] `osc commit`
 - additional use cases
   - [ ] clone from the devel project vs directly
 
 ### Branch a package
-- proposed command(s)
-  - [ ] `flow branch <project>/<package>` - branch the repo
 - osc compatibility
   - [ ] have an alternative to `osc co`
   - [ ] have an alternative to `osc bco`
+- proposed command(s)
+  - [ ] `flow branch <project>/<package>` - branch the repo
 - additional use cases
   - [ ] error out if the target exists
   - [ ] overwrite the target if `--force` was specified
